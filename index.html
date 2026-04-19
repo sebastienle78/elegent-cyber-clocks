@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber-Clock Elegant Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --accent-color: #d4af37; /* Or élégant */
+            --text-color: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+            background-image: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0c 100%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Panneau Central */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* --- HORLOGE --- */
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 8px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .clock::after { /* Point central */
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+            transition: transform 0.5s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+        }
+
+        .hour { width: 6px; height: 70px; background: white; z-index: 3; }
+        .minute { width: 4px; height: 110px; background: rgba(255,255,255,0.7); z-index: 2; }
+        .second { width: 2px; height: 130px; background: var(--accent-color); z-index: 1; }
+
+        /* --- METEO --- */
+        .weather-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .temp {
+            font-size: 3rem;
+            font-weight: 200;
+            margin: 0;
+        }
+
+        .desc {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-panel">
+        <div class="clock">
+            <div class="hand hour" id="hour"></div>
+            <div class="hand minute" id="min"></div>
+            <div class="hand second" id="sec"></div>
+        </div>
+        
+        <div class="weather-container">
+            <p class="temp" id="temp">22°C</p>
+            <p class="desc" id="weather-desc">Ciel Dégagé</p>
+        </div>
+    </div>
+
+    <script>
+        // Logique de l'horloge
+        function updateClock() {
+            const now = new Date();
+            const s = now.getSeconds();
+            const m = now.getMinutes();
+            const h = now.getHours();
+
+            const sDeg = (s / 60) * 360;
+            const mDeg = (m / 60) * 360 + (s / 60) * 6;
+            const hDeg = (h / 12) * 360 + (m / 60) * 30;
+
+            document.getElementById('sec').style.transform = `translateX(-50%) rotate(${sDeg}deg)`;
+            document.getElementById('min').style.transform = `translateX(-50%) rotate(${mDeg}deg)`;
+            document.getElementById('hour').style.transform = `translateX(-50%) rotate(${hDeg}deg)`;
+        }
+
+        // Simuler la météo (Pour une vraie API, remplace avec fetch)
+        function mockWeather() {
+            const temps = [18, 20, 22, 19, 21];
+            const randomTemp = temps[Math.floor(Math.random() * temps.length)];
+            document.getElementById('temp').innerText = randomTemp + "°C";
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+        mockWeather();
+    </script>
+</body>
+</html>
